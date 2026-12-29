@@ -1,6 +1,6 @@
 import { type GameClock, type GameSnapshot, type GameState, type TeamSide } from "./espn.ts";
 import { detectEvents, type SportsEvent } from "./events.ts";
-import { Timeline, type ClockReading, type TimelineState } from "./timeline.ts";
+import { Timeline, type TimelineState } from "./timeline.ts";
 
 /**
  * How long a lower score from a different source is treated as stale rather
@@ -95,11 +95,6 @@ export class Tracker {
 
   games(): GameSnapshot[] {
     return [...this.tracked.values()].map((t) => t.game);
-  }
-
-  /** The game `key`'s clock at timeline time `t`, if known. */
-  clockAt(key: string, t: number): ClockReading | undefined {
-    return this.tracked.get(key)?.timeline.clockAt(t);
   }
 
   /** When, on the game `key`'s timeline, its clock showed `clock` (see `Timeline.timeOf`). */

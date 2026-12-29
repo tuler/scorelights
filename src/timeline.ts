@@ -7,8 +7,8 @@
  * of the fastest feed (Polymarket, or any source without a learned lag): an
  * arrival from a slower source is moved back by how far that source runs
  * behind, which is measured live from scores both reported. A viewer's TV
- * delay is then one number on this timeline, set by matching the clock on
- * their TV (`timeOf`), so how late any one score arrived stops mattering.
+ * delay is then one number on this timeline, so how late any one score
+ * arrived stops mattering.
  *
  * The clock is read from sparse samples (Polymarket sends one per event,
  * ESPN one per poll). While it runs it moves one second per second, so
